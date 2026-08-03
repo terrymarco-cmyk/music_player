@@ -1,6 +1,5 @@
 from splashkit import *
 
-
 def main():
     window = open_window("Music Player", 600, 400)
 
@@ -26,22 +25,22 @@ def main():
         draw_text_no_font_no_size("Please press a key on your keyboard to pick a track:", color_black(), 50, 120)
         draw_text_no_font_no_size("[1] Risu (Pretty_Little_Baby.mp3)", color_pink(), 70, 150)
         draw_text_no_font_no_size("[2] David (This_fire.mp3)", color_blue(), 70, 180)
-        draw_text_no_font_no_size("[3] David (everything_u_are.mp3)", color_green(), 70, 210)
+        draw_text_no_font_no_size("[3] Hindia (everything_u_are.mp3)", color_green(), 70, 210)
 
         
         refresh_screen()
 
-    if track_to_play is None:
+    if track_to_play is None: 
         close_window(window)
         return
-
+    
     play_music(track_to_play)
     is_paused = False
 
     while not quit_requested():
         process_events()
         
-        if mouse_clicked(MouseButton.left_button):
+        if (key_typed(KeyCode.space_key)):
             if is_paused:
                 resume_music()
                 is_paused = False
